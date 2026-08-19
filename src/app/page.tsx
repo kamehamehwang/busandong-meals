@@ -9,7 +9,7 @@ import { WeeklyView } from '@/components/WeeklyView';
 import { AllergyModal } from '@/components/AllergyModal';
 import { ShareModal } from '@/components/ShareModal';
 import { DailyMealResponse } from '@/types/meal';
-import { Sparkles, UtensilsCrossed } from 'lucide-react';
+import { Sparkles, UtensilsCrossed, School, Info } from 'lucide-react';
 
 export default function Home() {
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
@@ -61,7 +61,6 @@ export default function Home() {
   // 주간 데이터 불러오기 (월~금 기준)
   const loadWeeklyMeals = useCallback(async (date: Date) => {
     setLoading(true);
-    // 이번 주의 월요일과 금요일 계산
     const monday = startOfWeek(date, { weekStartsOn: 1 });
     const friday = addDays(monday, 4);
     const startYmd = format(monday, 'yyyyMMdd');
@@ -109,6 +108,14 @@ export default function Home() {
 
       {/* 메인 컨테이너 */}
       <main className="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+        {/* SEO용 히든 H1 및 인트로 */}
+        <section className="sr-only">
+          <h2>부산광역시 부산동고등학교 급식 메뉴 식단표 실시간 조회</h2>
+          <p>
+            부산동고등학교(부산동고) 학생과 학부모를 위한 공식 나이스(NEIS) 연동 매일 중식(점심), 석식(저녁) 급식 메뉴, 칼로리, 알레르기 유발 정보 및 주간 식단표 안내 서비스입니다.
+          </p>
+        </section>
+
         {/* 날짜 선택 네비게이터 (일간 모드일 때) */}
         {viewMode === 'daily' && (
           <DateNavigator
@@ -124,7 +131,7 @@ export default function Home() {
             <div>
               <span className="text-xs font-semibold text-blue-200">주간 식단표</span>
               <h2 className="text-base font-bold">
-                이번 주 월~금 급식 모아보기
+                부산동고 이번 주 월~금 급식 모아보기
               </h2>
             </div>
             <div className="bg-white/20 p-2 rounded-xl backdrop-blur-sm">
@@ -174,6 +181,17 @@ export default function Home() {
             • 상단 방패 아이콘을 눌러 나의 알레르기를 등록해두면 위험 메뉴에 ⚠️ 경고가 표시됩니다.
           </p>
         </div>
+
+        {/* 학교 및 공공데이터 출처 안내 (SEO 및 신뢰성) */}
+        <footer className="pt-2 text-center text-xs text-slate-400 dark:text-slate-600 space-y-1">
+          <p className="flex items-center justify-center gap-1">
+            <School className="w-3.5 h-3.5" />
+            부산광역시 부산진구 동성로30번길 36 · 부산동고등학교
+          </p>
+          <p>
+            본 서비스는 교육부 나이스(NEIS) 오픈 API 공공데이터를 기반으로 제공됩니다.
+          </p>
+        </footer>
       </main>
 
       {/* 모달들 */}
