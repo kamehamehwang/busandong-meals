@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🍱 부산동고등학교 급식 알리미 (웹앱)
 
-## Getting Started
+부산동고등학교의 매일 급식(중식/석식) 정보를 실시간으로 조회하고 공유할 수 있는 모바일 최적화 Next.js 웹앱입니다.
 
-First, run the development server:
+## ✨ 주요 기능
+
+1. **실시간 급식 조회**: 교육부 나이스(NEIS) 공식 오픈 API를 연동하여 중식(점심) 및 석식(저녁)을 실시간으로 가져옵니다.
+2. **일간 & 주간 뷰**: 오늘 식단뿐만 아니라 이번 주(월~금) 식단표를 한눈에 볼 수 있는 주간 뷰를 제공합니다.
+3. **알레르기 안심 필터**: 본인이 가진 식품 알레르기(1~19번)를 설정하면, 해당 성분이 포함된 메뉴에 자동으로 ⚠️ 경고 표시가 나타납니다.
+4. **인기 메뉴 하이라이트**: 치킨, 돈까스, 버거, 마라, 떡볶이 등 학생들이 좋아하는 메뉴에 🔥 아이콘이 자동 부여됩니다.
+5. **식단 공유 & 클립보드 복사**: 클릭 한 번으로 카카오톡이나 메시지에 붙여넣기 좋은 깔끔한 텍스트 포맷으로 복사할 수 있습니다.
+6. **칼로리 및 영양/원산지 정보**: 식단별 칼로리(kcal), 영양 성분, 식자재 원산지 정보를 펼쳐볼 수 있습니다.
+
+## 🚀 빠른 시작 (로컬 실행)
 
 ```bash
+# 프로젝트 폴더로 이동
+cd busandong-meals
+
+# 개발 서버 실행
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 `http://localhost:3000`으로 접속하면 바로 확인하실 수 있습니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🌐 무료 배포 방법 (Vercel)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. [GitHub](https://github.com)에 이 프로젝트를 업로드합니다.
+2. [Vercel](https://vercel.com)에 로그인 후 해당 저장소를 Import합니다.
+3. 별도 설정 없이 **Deploy**를 누르면 1분 만에 무료 도메인(예: `https://busandong-meals.vercel.app`)으로 배포가 완료됩니다.
 
-## Learn More
+## ⚙️ 사용된 기술 스택
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **Date Utility**: date-fns
+- **Data Source**: 교육부 나이스(NEIS) 교육정보 개방포털
